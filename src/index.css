@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-cream: #fff8f1;
+  --color-paper: #fffdfa;
+  --color-blush: #ffd9e3;
+  --color-rose: #f6a9c1;
+  --color-berry: #c2497a;
+  --color-lilac: #e6dcff;
+  --color-lav: #bba8f0;
+  --color-mint: #cdefdf;
+  --color-sage: #8fd3b6;
+  --color-butter: #fff0b0;
+  --color-honey: #ffd36e;
+  --color-peach: #ffdcc8;
+  --color-sky: #d4e8ff;
+  --color-ink: #3e2c3b;
+  --color-ink-soft: #6f5a6b;
+
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-marquee-rev: marquee 32s linear infinite reverse;
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* Chunky "sticker" border with a hard offset shadow: the house look */
+@utility sticker {
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+@utility sticker-sm {
+  border: 2px solid var(--color-ink);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+@utility soft-serif {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background-color: var(--color-cream);
+  background-image: radial-gradient(#ecd9e5 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  /* clip, not hidden: hidden turns body into its own scroller and breaks the sticky card tunnel */
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-rose);
+  color: var(--color-ink);
+}
+
+/* washi tape strip on cards */
+.tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  top: -13px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: -3deg;
+  opacity: 0.85;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.55) 0 6px,
+    transparent 6px 12px
+  );
+  border-left: 2px dashed rgba(62, 44, 59, 0.15);
+  border-right: 2px dashed rgba(62, 44, 59, 0.15);
+}
+
+/* Living portrait (from the motionsites living-portrait-hero template) */
+.hero-portrait-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: min(400px, 94vw);
+  touch-action: pan-y;
+}
+@media (min-width: 640px) { .hero-portrait-wrap { width: 500px; } }
+@media (min-width: 768px) { .hero-portrait-wrap { width: 600px; } }
+@media (min-width: 1024px) { .hero-portrait-wrap { width: clamp(640px, 78vh, 46vw); } }
+/* the same portrait sitting inside a column instead of centred over the hero */
+.portrait-in-column {
+  position: relative;
+  z-index: 10;
+  width: min(100%, 600px);
+  margin: 0 auto;
+  touch-action: pan-y;
+}
+.hero-portrait-inner { position: relative; will-change: transform; }
+.hero-portrait-inner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.face-gl { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; pointer-events: none; }
+.face-props { position: absolute; inset: 0; pointer-events: none; }
+.face-fly, .face-hand { position: absolute; opacity: 0; transition: opacity .2s; transform: translate(-50%, -50%); }
+.face-fly { width: 6%; fill: #111; }
+.face-fly .wing { fill: rgba(220, 235, 255, .7); transform-origin: 16px 15px; animation: flap .05s linear infinite alternate; }
+.face-fly .wing.r { animation-direction: alternate-reverse; }
+@keyframes flap { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.face-hand { width: 11%; fill: #fff; stroke: #0c0c0c; stroke-width: 1.4; stroke-linejoin: round; }
+.face-hand .grab { display: none; }
+.face-hand.shut .open { display: none; }
+.face-hand.shut .grab { display: block; }
+
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
